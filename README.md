@@ -4,25 +4,36 @@
 
 > This repository contains a portfolio case study built around the IBM HR Analytics Employee Attrition & Performance dataset. The risk categories are a transparent, rule-based prioritization aid—not a validated predictive model or a substitute for HR judgment.
 
-## Dashboard overview
+## Power BI dashboard
 
-The Power BI report is organized into four pages, moving from workforce performance to attrition drivers, unusual patterns, and employee-level risk review.
-
-![HR Employee Attrition dashboard overview](Screenshots/dashboard-preview.svg)
+The interactive report is organized into four pages, moving from workforce performance to attrition drivers, unusual patterns, and employee-level risk review.
 
 ### 1. HR Employee Attrition
+
+![HR Employee Attrition dashboard](Screenshots/HR%20employee%20Atrrition%20-%20Copy.png)
+
 A workforce overview with headline employee and attrition measures, department and job-role comparisons, and demographic analysis. It helps HR leaders understand where turnover is concentrated.
 
 ### 2. Why Employees Leave
-Explores relationships between attrition and overtime, job satisfaction, work-life balance, business travel, compensation, and tenure. These are observed associations in the dataset; they should not be interpreted as proof of causation.
+
+This page explores relationships between attrition and overtime, job satisfaction, work-life balance, business travel, compensation, and tenure.
+
+> The screenshot for this page has not yet been uploaded to the repository. Add it to `Screenshots/` and it can be embedded here.
 
 ### 3. Outlier Analysis
+
+![Outlier Analysis dashboard](Screenshots/Outlier%20Analysis%20-%20Copy.png)
+
 Highlights employee segments that warrant closer investigation, including high-salary exits by tenure, long periods without promotion, distance-from-home patterns, and compensation differences by education field.
 
 ### 4. Employees at Risk
+
+![Employees at Risk dashboard](Screenshots/Employee%20at%20risk.png)
+
 Uses a rule-based score built from five workforce signals to group records into Very High, High, Medium, and Low risk categories. The dashboard shows 33 Very High, 132 High, 337 Medium, and 385 Low risk records in the displayed risk segment. These counts should not be presented as covering all 1,470 employees without confirming the report's filter context.
 
 ## Business questions
+
 - What is the overall attrition level, and how does it vary by department, job role, age, and gender?
 - Which workplace and engagement indicators are associated with higher attrition?
 - Are there unusual patterns in tenure, compensation, promotion history, or commute distance?
@@ -30,6 +41,7 @@ Uses a rule-based score built from five workforce signals to group records into 
 - How can HR focus retention conversations and workforce planning where the data indicates greater exposure?
 
 ## Selected findings
+
 - The dataset contains 1,470 employee records, with 237 recorded exits and an overall attrition rate of 16.12% in the unfiltered workforce overview.
 - Sales Representatives and Laboratory Technicians show the highest job-role attrition rates in the presentation (39.8% and 23.9%, respectively); Sales has the highest department rate (20.6%).
 - Attrition is 30.5% among employees recorded as working overtime versus 10.4% among those not working overtime.
@@ -97,6 +109,7 @@ It then prints a summary with `ExperienceLevel` and `EmployeeCount`. The script 
 See [Python/Employee_Experience_Classification.py](Python/Employee_Experience_Classification.py).
 
 ## Recommendations for HR stakeholders
+
 1. Review overtime levels and workload distribution in roles with higher observed attrition.
 2. Conduct targeted stay interviews and manager check-ins in Sales and Laboratory Technician teams.
 3. Review engagement, satisfaction, and work-life balance signals with employees and managers.
@@ -105,17 +118,17 @@ See [Python/Employee_Experience_Classification.py](Python/Employee_Experience_Cl
 6. Use the risk categories as a conversation queue for human review—not as an automated decision rule.
 
 ## Tools and technologies
+
 - **Power BI:** data modeling, star schema, DAX measures, interactive report pages
 - **SQL:** relational joins, grouped aggregations, conditional counts, sorting
 - **Python:** pandas, Excel ingestion, experience classification, grouped summaries
 - **Presentation:** stakeholder narrative, interpretation, and recommendations
 
 ## Repository structure
+
 ```text
 HR-Employee-Attrition-Analysis-/
 ├── README.md
-├── PowerBI/                 # Power BI report file
-├── Presentation/            # Stakeholder presentation
 ├── SQL/
 │   └── Employee_Attrition_Analysis.sql
 ├── Python/
@@ -123,7 +136,9 @@ HR-Employee-Attrition-Analysis-/
 ├── Dataset/
 │   └── README.md
 └── Screenshots/
-    └── dashboard-preview.svg
+    ├── HR employee Atrrition - Copy.png
+    ├── Outlier Analysis - Copy.png
+    └── Employee at risk.png
 ```
 
 ## Dataset and privacy
@@ -131,6 +146,7 @@ HR-Employee-Attrition-Analysis-/
 The project presentation identifies the source as the IBM HR Analytics Employee Attrition & Performance dataset (1,470 rows and 35 attributes). The dataset itself is not included here. See [Dataset/README.md](Dataset/README.md) for setup notes. Do not publish confidential employee data or personally identifiable information.
 
 ## Notes and limitations
+
 - Attrition patterns are descriptive and do not establish causation.
 - The risk score is rule-based and should be reviewed for fairness, relevance, and business validity before use.
 - Risk-category counts are shown for the dashboard's displayed risk segment; confirm filters and population scope before comparing them with total headcount.
