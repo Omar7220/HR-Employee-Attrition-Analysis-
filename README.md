@@ -16,9 +16,9 @@ A workforce overview with headline employee and attrition measures, department a
 
 ### 2. Why Employees Leave
 
-This page explores relationships between attrition and overtime, job satisfaction, work-life balance, business travel, compensation, and tenure.
+![Why Employees Leave dashboard](Screenshots/Why%20employee%20leave.png)
 
-> The screenshot for this page has not yet been uploaded to the repository. Add it to `Screenshots/` and it can be embedded here.
+Explores relationships between attrition and overtime, job satisfaction, work-life balance, business travel, compensation, and tenure. These are observed associations in the dataset and should not be interpreted as proof of causation.
 
 ### 3. Outlier Analysis
 
@@ -84,9 +84,13 @@ erDiagram
 
 `Fact_Employee` is the central employee-level fact table. The three dimensions provide descriptive attributes for filtering and grouping. The relationship key names shown above should be checked against the final PBIX model before reusing the SQL in another database.
 
-## DAX and Power BI
+## Power BI report
 
-The report is designed around reusable measures for workforce size, active employees, employee exits, attrition rate, average monthly income, and the employee risk score. DAX variables are used to make calculation logic easier to read and maintain. The PBIX is the authoritative source for the exact measure definitions and relationship configuration.
+The complete Power BI Desktop report is included in the repository:
+
+[**Open / download the Power BI file**](PowerBI/HR%20Employee%20Attrition%20Dashboard.pbix)
+
+The report is designed around reusable measures for workforce size, active employees, employee exits, attrition rate, average monthly income, and the employee risk score. DAX variables are used to make calculation logic easier to read and maintain. Open the PBIX in Power BI Desktop to inspect the model, measures, relationships, filters, and report interactions.
 
 ## SQL analysis
 
@@ -107,6 +111,12 @@ The Python task classifies employees by `TotalWorkingYears`:
 It then prints a summary with `ExperienceLevel` and `EmployeeCount`. The script accepts a local Excel path through `--input` rather than relying on a machine-specific path.
 
 See [Python/Employee_Experience_Classification.py](Python/Employee_Experience_Classification.py).
+
+## Stakeholder presentation
+
+The accompanying presentation summarizes the business context, key findings, outlier analysis, risk segmentation, and recommended HR actions.
+
+[**Open / download the stakeholder presentation**](Presentation/HR_Employee_Attrition_Analysis.pptx)
 
 ## Recommendations for HR stakeholders
 
@@ -129,6 +139,10 @@ See [Python/Employee_Experience_Classification.py](Python/Employee_Experience_Cl
 ```text
 HR-Employee-Attrition-Analysis-/
 ├── README.md
+├── PowerBI/
+│   └── HR Employee Attrition Dashboard.pbix
+├── Presentation/
+│   └── HR_Employee_Attrition_Analysis.pptx
 ├── SQL/
 │   └── Employee_Attrition_Analysis.sql
 ├── Python/
@@ -137,6 +151,7 @@ HR-Employee-Attrition-Analysis-/
 │   └── README.md
 └── Screenshots/
     ├── HR employee Atrrition - Copy.png
+    ├── Why employee leave.png
     ├── Outlier Analysis - Copy.png
     └── Employee at risk.png
 ```
